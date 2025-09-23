@@ -1,13 +1,6 @@
-package com.training.model.response
+package com.training.utils
 
-import kotlinx.serialization.Serializable
-
-@Serializable
-data class BaseResponse<T>(
-    val message: String,
-    val status: Boolean,
-    val data: T? = null
-)
+import com.training.data.model.response.base.BaseResponse
 
 object ResponseHelper {
     fun <T> success(
@@ -25,6 +18,14 @@ object ResponseHelper {
         message: String = "Error",
         data: T? = null
     ) : BaseResponse<T> {
+        return BaseResponse(
+            message = message,
+            status = false,
+            data = null
+        )
+    }
+
+    fun <T> notFound(message: String = "Data not found"): BaseResponse<T> {
         return BaseResponse(
             message = message,
             status = false,
