@@ -1,40 +1,44 @@
 package com.training.route
 
+import com.training.config.pagination.extensions.validatePaginationAndRespond
+import com.training.controller.ValkyrieController
 import com.training.data.model.request.CreateValkyrieRequest
-import com.training.data.model.response.data.BattleSuitType
 import com.training.data.model.response.data.Valkyrie
-import com.training.data.model.response.data.toResponse
-import com.training.data.service.ValkyrieService
 import com.training.utils.respondError
 import com.training.utils.respondNotFound
 import com.training.utils.respondSuccess
-import com.training.utils.respondSuccessMessage
 import io.ktor.http.*
 import io.ktor.server.request.*
+import io.ktor.server.response.*
 import io.ktor.server.routing.*
 
-fun Route.valkyrieRouting(service: ValkyrieService) {
-    route("/api/valkyrie") {
+fun Route.valkyrieRouting() {
+    val controller = ValkyrieController()
 
+    route("/valkyrie") {
         get {
-            val valkyries = service.getAllValkyries()
-            respondSuccess(
-                message = "Berhasil mendapatkan list valkyrie",
-                data = mapOf("valkyries" to valkyries)
-            )
+            try {
+                val result = controller.handleGetAll(call)
+                call.respond(HttpStatusCode.OK, result)
+            } catch (e: IllegalArgumentException) {
+                respondError(e.message ?: "Invalid request parameters")
+            } catch (e: Exception) {
+                respondError("Internal server error: ${e.message}")
+            }
         }
 
         get("/{id}") {
-            val valkyrieId = call.parameters["id"]?.toIntOrNull()
-            if (valkyrieId == null) {
-                respondError(message = "id tidak valid")
-                return@get
-            }
+            validatePaginationAndRespond { _ ->
+                val id = call.parameters["id"]?.toIntOrNull()
+                if (id == null) {
+                    respondError("ID tidak valid")
+                    return@validatePaginationAndRespond
+                }
 
-            val valkyrie = service.getValkyrieById(id = valkyrieId)
-            when {
-                valkyrie == null -> respondNotFound<Valkyrie>(message = "Valkyrie dengan ID $valkyrieId tidak ditemukan")
-                else -> {
+                val valkyrie = controller.repository.getById(id)
+                if (valkyrie == null) {
+                    respondNotFound<Valkyrie>("Valkyrie tidak ditemukan")
+                } else {
                     respondSuccess(
                         message = "Berhasil mendapatkan data valkyrie",
                         data = mapOf("valkyrie" to valkyrie)
@@ -43,68 +47,56 @@ fun Route.valkyrieRouting(service: ValkyrieService) {
             }
         }
 
-        get("/battlesuit-types") {
-            val types = BattleSuitType.entries.map { it.toResponse() }
-
-            respondSuccess(
-                message = "Berhasil mendapatkan data tipe battlesuit",
-                data = mapOf("battlesuit_types" to types)
-            )
-        }
-
-        get("/type/{type}") {
-            val typeParam = call.parameters["type"]?.uppercase()
-            if (typeParam == null) {
-                respondError("Type parameter is required")
-                return@get
-            }
-
-            val battleSuitType = try {
-                BattleSuitType.valueOf(typeParam)
-            } catch (e: IllegalArgumentException) {
-                respondError("Invalid battlesuit type. Available types: ${BattleSuitType.entries.joinToString()}")
-                return@get
-            }
-
-            val filteredValkyries = service.getAllValkyries().filter { valkyrie ->
-                valkyrie.battlesuit.any { it.type == battleSuitType }
-            }
-
-            respondSuccess(
-                message = "Berhasil mendapatkan data valkyrie",
-                data = mapOf("valkyries" to filteredValkyries)
-            )
-        }
-
         post {
             try {
                 val request = call.receive<CreateValkyrieRequest>()
-                val valkyrie = service.postValkyrie(request)
-                respondSuccess(
-                    message = "Berhasil menambahkan data valkyrie",
-                    data = mapOf("valkyries" to valkyrie),
-                    status = HttpStatusCode.Created
-                )
+
+                when {
+                    request.name.isBlank() -> {
+                        respondError("Nama valkyrie tidak boleh kosong")
+                        return@post
+                    }
+                    else -> {
+                        val valkyrie = Valkyrie(
+                            id = 0,
+                            name = request.name,
+                            bio = request.bio,
+                            description = request.description,
+                            image = request.image,
+                            region = request.region,
+                            battlesuit = request.battlesuit
+                        )
+
+                        val newValkyrie = controller.repository.create(valkyrie)
+
+                        respondSuccess(
+                            message = "Berhasil menambahkan valkyrie baru",
+                            data = mapOf("valkyrie" to newValkyrie),
+                            status = HttpStatusCode.Created
+                        )
+
+                    }
+                }
             } catch (e: IllegalArgumentException) {
-              respondError(e.message ?: "invalid request")
+                respondError(e.message ?: "invalid request")
             } catch (e: Exception) {
-                respondError("invalid request body")
+                respondError("Data request tidak valid: ${e.message}")
             }
         }
 
-        delete("/{id}") {
-            val id = call.parameters["id"]?.toIntOrNull()
-            if (id == null) {
-                respondError("id tidak valid")
-                return@delete
-            }
-
-            val deleted = service.deleteValkyrie(id)
-            if (deleted) {
-                respondSuccessMessage("Valkyrie berhasil dihapus")
-            } else {
-                respondNotFound<Valkyrie>("Valkyrie dengan id $id tidak tersedia")
-            }
-        }
+//        delete("/{id}") {
+//            val id = call.parameters["id"]?.toIntOrNull()
+//            if (id == null) {
+//                respondError("id tidak valid")
+//                return@delete
+//            }
+//
+//            val deleted = service.deleteValkyrie(id)
+//            if (deleted) {
+//                respondSuccessMessage("Valkyrie berhasil dihapus")
+//            } else {
+//                respondNotFound<Valkyrie>("Valkyrie dengan id $id tidak tersedia")
+//            }
+//        }
     }
 }

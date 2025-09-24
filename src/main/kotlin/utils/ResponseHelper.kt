@@ -15,8 +15,7 @@ object ResponseHelper {
     }
 
     fun <T> error(
-        message: String = "Error",
-        data: T? = null
+        message: String = "Error"
     ) : BaseResponse<T> {
         return BaseResponse(
             message = message,
@@ -25,7 +24,9 @@ object ResponseHelper {
         )
     }
 
-    fun <T> notFound(message: String = "Data not found"): BaseResponse<T> {
+    fun <T> notFound(
+        message: String = "Data not found"
+    ): BaseResponse<T?> {
         return BaseResponse(
             message = message,
             status = false,

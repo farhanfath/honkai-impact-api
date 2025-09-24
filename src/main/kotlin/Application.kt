@@ -1,7 +1,6 @@
 package com.training
 
 import com.training.data.repository.ValkyrieRepository
-import com.training.data.service.ValkyrieService
 import com.training.main.configureHTTP
 import com.training.main.configureMonitoring
 import com.training.main.configureRouting
@@ -18,8 +17,5 @@ fun Application.module() {
     configureMonitoring()
     configureHTTP()
 
-    val valkyrieRepository = ValkyrieRepository()
-    val service = ValkyrieService(valkyrieRepository)
-
-    configureRouting(service)
+    configureRouting()
 }
