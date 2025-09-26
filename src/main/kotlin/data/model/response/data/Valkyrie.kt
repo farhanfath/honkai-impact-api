@@ -4,23 +4,23 @@ import com.training.domain.pagination.model.PaginationMeta
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
-@Serializable
-data class Valkyrie(
-    val id: Int,
-    val name: String, // valkyrie name
-    val bio: String, // short description
-    val description: String, // long description
-    val image: String,
-    val region: String, // born place or local place
-    val battlesuit: List<BattleSuit>
-)
-
-@Serializable
-data class BattleSuit(
-    val name: String,
-    val type: BattleSuitType,
-    val element: Element
-)
+//@Serializable
+//data class Valkyrie(
+//    val id: Int,
+//    val name: String, // valkyrie name
+//    val bio: String, // short description
+//    val description: String, // long description
+//    val image: String,
+//    val region: String, // born place or local place
+//    val battlesuit: List<BattleSuit>
+//)
+//
+//@Serializable
+//data class BattleSuit(
+//    val name: String,
+//    val type: BattleSuitType,
+//    val element: Element
+//)
 
 @Serializable
 enum class BattleSuitType(
@@ -51,12 +51,12 @@ data class ValkyrieFilters(
     val battlesuitType: String? = null,
     val element: String? = null,
 )
-
-@Serializable
-data class ValkyriePageResponse(
-    val pagination: PaginationMeta,
-    val valkyries: List<Valkyrie>,
-    val query: String? = null,
-    @SerialName("active_filters")
-    val activeFilters: Map<String, String?>? = null
-)
+//
+//@Serializable
+//data class ValkyriePageResponse(
+//    val pagination: PaginationMeta,
+//    val valkyries: List<Valkyrie>,
+//    val query: String? = null,
+//    @SerialName("active_filters")
+//    val activeFilters: Map<String, String?>? = null
+//)

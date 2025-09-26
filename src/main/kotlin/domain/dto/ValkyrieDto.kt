@@ -1,14 +1,12 @@
 package com.training.domain.dto
 
-import com.training.data.model.response.data.BattleSuitType
-import com.training.data.model.response.data.Element
+import com.training.data.model.BattleSuit
 import kotlinx.serialization.Serializable
 
 @Serializable
-data class ValkyrieListItemDto(
+data class ValkyrieListDto(
     val id: Int,
     val name: String,
-    val image: String,
-    val type: BattleSuitType,
-    val element: Element
+    val bio: String,
+    val image: String
 )
