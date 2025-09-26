@@ -1,7 +1,7 @@
-package com.training.config.pagination
+package com.training.domain.pagination
 
-import com.training.config.pagination.model.PaginatedResponse
-import com.training.config.pagination.model.PaginationParams
+import com.training.domain.pagination.model.PaginatedResponse
+import com.training.domain.pagination.model.PaginationParams
 
 interface PaginatedRepository<T, F> {
     suspend fun getAll(filters: F, pagination: PaginationParams): PaginatedResponse<T>

@@ -1,4 +1,4 @@
-package com.training.main
+package com.training.presentation.main
 
 import io.ktor.http.*
 import io.ktor.server.application.*

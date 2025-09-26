@@ -1,4 +1,4 @@
-package com.training.config.pagination.model
+package com.training.domain.pagination.model
 
 data class PaginationParams(
     val page: Int,

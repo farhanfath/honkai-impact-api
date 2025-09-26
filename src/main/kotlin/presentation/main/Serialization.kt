@@ -1,4 +1,4 @@
-package com.training.main
+package com.training.presentation.main
 
 import io.ktor.serialization.kotlinx.json.*
 import io.ktor.server.application.*

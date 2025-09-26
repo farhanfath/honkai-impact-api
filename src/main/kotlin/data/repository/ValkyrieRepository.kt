@@ -1,13 +1,13 @@
 package com.training.data.repository
 
-import com.training.config.pagination.model.PaginatedResponse
+import com.training.domain.pagination.model.PaginatedResponse
 import com.training.data.model.response.data.BattleSuitType
 import com.training.data.model.response.data.Valkyrie
 import com.training.data.model.response.data.ValkyrieFilters
-import com.training.config.pagination.PaginatedRepository
-import com.training.config.pagination.extensions.paginate
-import com.training.config.pagination.model.PaginationParams
-import com.training.config.sample.ValkyrieDataStore
+import com.training.domain.pagination.PaginatedRepository
+import com.training.domain.pagination.extensions.paginate
+import com.training.domain.pagination.model.PaginationParams
+import com.training.data.sample.ValkyrieDataStore
 import com.training.data.model.response.data.Element
 
 class ValkyrieRepository : PaginatedRepository<Valkyrie, ValkyrieFilters> {

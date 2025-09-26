@@ -1,7 +1,7 @@
-package com.training.controller
+package com.training.presentation.controller
 
-import com.training.config.pagination.PaginatedController
-import com.training.config.pagination.model.PaginatedResponse
+import com.training.domain.pagination.PaginatedController
+import com.training.domain.pagination.model.PaginatedResponse
 import com.training.data.model.response.data.Valkyrie
 import com.training.data.model.response.data.ValkyrieFilters
 import com.training.data.model.response.data.ValkyriePageResponse

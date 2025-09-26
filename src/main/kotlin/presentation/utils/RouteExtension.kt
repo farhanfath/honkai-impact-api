@@ -1,4 +1,4 @@
-package com.training.utils
+package com.training.presentation.utils
 
 import com.training.data.model.response.base.BaseResponse
 import io.ktor.http.*

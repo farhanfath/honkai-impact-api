@@ -1,4 +1,4 @@
-package com.training.config.sample
+package com.training.data.sample
 
 import com.training.data.model.response.data.BattleSuit
 import com.training.data.model.response.data.BattleSuitType

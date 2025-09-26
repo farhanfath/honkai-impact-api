@@ -1,9 +1,9 @@
-package com.training.config.pagination.extensions
+package com.training.domain.pagination.extensions
 
-import com.training.config.pagination.model.PaginatedResponse
-import com.training.config.pagination.model.PaginationMeta
-import com.training.config.pagination.model.PaginationParams
-import com.training.utils.respondError
+import com.training.domain.pagination.model.PaginatedResponse
+import com.training.domain.pagination.model.PaginationMeta
+import com.training.domain.pagination.model.PaginationParams
+import com.training.presentation.utils.respondError
 import io.ktor.server.application.ApplicationCall
 import io.ktor.server.routing.RoutingContext
 

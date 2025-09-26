@@ -1,4 +1,4 @@
-package com.training.main
+package com.training.presentation.main
 
 import io.ktor.server.application.*
 import io.ktor.server.plugins.calllogging.*

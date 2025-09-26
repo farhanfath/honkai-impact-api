@@ -1,9 +1,9 @@
-package com.training.config.pagination
+package com.training.domain.pagination
 
-import com.training.config.pagination.extensions.getPaginationParams
-import com.training.config.pagination.model.PaginatedResponse
+import com.training.domain.pagination.extensions.getPaginationParams
+import com.training.domain.pagination.model.PaginatedResponse
 import com.training.data.model.response.base.BaseResponse
-import com.training.utils.ResponseHelper
+import com.training.presentation.utils.ResponseHelper
 import io.ktor.server.application.*
 
 abstract class PaginatedController<T, F, R> {

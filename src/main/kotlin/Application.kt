@@ -1,10 +1,9 @@
 package com.training
 
-import com.training.data.repository.ValkyrieRepository
-import com.training.main.configureHTTP
-import com.training.main.configureMonitoring
-import com.training.main.configureRouting
-import com.training.main.configureSerialization
+import com.training.presentation.main.configureHTTP
+import com.training.presentation.main.configureMonitoring
+import com.training.presentation.main.configureRouting
+import com.training.presentation.main.configureSerialization
 import io.ktor.server.application.*
 import io.ktor.server.netty.EngineMain
 

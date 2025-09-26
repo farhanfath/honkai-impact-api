@@ -1,10 +1,10 @@
-package com.training.main
+package com.training.presentation.main
 
 import com.training.data.model.response.data.BattleSuitType
 import com.training.data.model.response.data.Element
 import com.training.data.model.response.data.toResponse
-import com.training.route.valkyrieRouting
-import com.training.utils.respondSuccess
+import com.training.presentation.route.valkyrieRouting
+import com.training.presentation.utils.respondSuccess
 import io.ktor.http.*
 import io.ktor.server.application.*
 import io.ktor.server.plugins.autohead.*

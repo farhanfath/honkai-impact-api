@@ -1,12 +1,12 @@
-package com.training.route
+package com.training.presentation.route
 
-import com.training.config.pagination.extensions.validatePaginationAndRespond
-import com.training.controller.ValkyrieController
+import com.training.domain.pagination.extensions.validatePaginationAndRespond
+import com.training.presentation.controller.ValkyrieController
 import com.training.data.model.request.CreateValkyrieRequest
 import com.training.data.model.response.data.Valkyrie
-import com.training.utils.respondError
-import com.training.utils.respondNotFound
-import com.training.utils.respondSuccess
+import com.training.presentation.utils.respondError
+import com.training.presentation.utils.respondNotFound
+import com.training.presentation.utils.respondSuccess
 import io.ktor.http.*
 import io.ktor.server.request.*
 import io.ktor.server.response.*
