@@ -2,6 +2,7 @@ package com.training.presentation.main
 
 import com.training.data.model.BattleSuitType
 import com.training.data.model.Element
+import com.training.data.model.Weapon
 import com.training.data.model.toResponse
 import com.training.presentation.controller.BattleSuitController
 import com.training.presentation.controller.ValkyrieController
@@ -53,11 +54,15 @@ fun Application.configureRouting() {
                     data = mapOf("elements" to elements)
                 )
             }
+
+            get("/weapons") {
+                val weapons = Weapon.entries.map { it.toResponse() }
+
+                respondSuccess(
+                    message = "Berhasil mendapatkan data jenis weapons",
+                    data = mapOf("weapons" to weapons)
+                )
+            }
         }
-
-
-
-
-
     }
 }
