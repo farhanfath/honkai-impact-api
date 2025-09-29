@@ -1,4 +1,4 @@
-package com.training.data.repository.valkyrie
+package com.training.data.repository
 
 import com.training.data.model.Valkyrie
 import com.training.data.sample.ValkyrieDataStore

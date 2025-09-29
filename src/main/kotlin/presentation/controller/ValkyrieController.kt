@@ -2,7 +2,7 @@ package com.training.presentation.controller
 
 import com.training.data.model.Valkyrie
 import com.training.data.model.response.base.BaseResponse
-import com.training.data.repository.valkyrie.ValkyrieRepository
+import com.training.data.repository.ValkyrieRepository
 import com.training.domain.mapper.toListDto
 import com.training.domain.model.dto.ValkyrieListDto
 import com.training.domain.model.filter.ValkyrieFilters

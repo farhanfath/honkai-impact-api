@@ -1,9 +1,11 @@
 package com.training.presentation.main
 
-import com.training.data.model.response.data.BattleSuitType
-import com.training.data.model.response.data.Element
-import com.training.data.model.response.data.toResponse
+import com.training.data.model.BattleSuitType
+import com.training.data.model.Element
+import com.training.data.model.toResponse
+import com.training.presentation.controller.BattleSuitController
 import com.training.presentation.controller.ValkyrieController
+import com.training.presentation.route.battleSuitRouting
 import com.training.presentation.route.valkyrieRouting
 import com.training.presentation.utils.respondSuccess
 import io.ktor.http.*
@@ -13,7 +15,6 @@ import io.ktor.server.plugins.statuspages.*
 import io.ktor.server.response.*
 import io.ktor.server.routing.*
 import org.koin.ktor.ext.inject
-import kotlin.getValue
 
 fun Application.configureRouting() {
     install(StatusPages) {
@@ -22,17 +23,19 @@ fun Application.configureRouting() {
         }
     }
     install(AutoHeadResponse)
-    val controller by inject<ValkyrieController>()
+
+    val valkyrieController by inject<ValkyrieController>()
+    val battleSuitController by inject<BattleSuitController>()
+
     routing {
         route("/v1/api") {
-            /**
-             * route for valkyrie transactions
-             */
-            valkyrieRouting(controller)
+            // route for valkyrie
+            valkyrieRouting(valkyrieController)
 
-            /**
-             * route for battlesuit type list
-             */
+            // route for battlesuit
+            battleSuitRouting(battleSuitController)
+
+            // attribute list endpoint
             get("/battlesuit-types") {
                 val types = BattleSuitType.entries.map { it.toResponse() }
 
