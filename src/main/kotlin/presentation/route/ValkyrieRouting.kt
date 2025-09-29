@@ -2,15 +2,13 @@ package com.training.presentation.route
 
 import com.training.presentation.controller.ValkyrieController
 import com.training.presentation.utils.respondError
-import io.ktor.http.HttpStatusCode
-import io.ktor.server.response.respond
-import io.ktor.server.routing.Route
-import io.ktor.server.routing.get
-import io.ktor.server.routing.route
+import io.ktor.http.*
+import io.ktor.server.response.*
+import io.ktor.server.routing.*
 
-fun Route.valkyrieRouting() {
-    val controller = ValkyrieController()
-
+fun Route.valkyrieRouting(
+    controller: ValkyrieController
+) {
     route("/valkyrie") {
         get {
             val response = controller.handleGetAll(call)

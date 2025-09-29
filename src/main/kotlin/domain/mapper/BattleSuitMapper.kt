@@ -1,7 +1,7 @@
 package com.training.domain.mapper
 
 import com.training.data.model.BattleSuit
-import com.training.domain.dto.BattleSuitListDto
+import com.training.domain.model.dto.BattleSuitListDto
 
 fun BattleSuit.toListDto() : BattleSuitListDto {
     return BattleSuitListDto(

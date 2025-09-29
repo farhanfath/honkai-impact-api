@@ -14,6 +14,6 @@ data class PaginationMeta(
 
 @Serializable
 data class PaginatedResponse<T>(
-    val items: List<T>,
-    val pagination: PaginationMeta
+    val pagination: PaginationMeta,
+    val items: List<T>
 )

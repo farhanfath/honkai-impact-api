@@ -1,4 +1,4 @@
-package com.training.domain.dto
+package com.training.domain.model.dto
 
 import com.training.data.model.BattleSuit
 import kotlinx.serialization.Serializable
